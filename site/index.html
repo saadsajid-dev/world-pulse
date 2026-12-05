@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>World Pulse — Live News Map</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<meta name="theme-color" content="#030810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="World Pulse">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -334,6 +342,31 @@ a{color:var(--cyan)}
   .search input,.search input:focus{width:100%}
 }
 
+/* ---------- ALERTS ---------- */
+#alertBtn{position:relative}
+#alertBtn .al-dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);display:none}
+#alertBtn.on .al-dot{display:block}
+#alertPanel{position:fixed;z-index:80;top:calc(var(--vt,0px) + 84px);right:16px;width:340px;max-width:calc(100vw - 20px);padding:16px 16px 14px;opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:opacity .25s,transform .25s}
+#alertPanel.on{opacity:1;transform:none;pointer-events:auto}
+#alertPanel .ap-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#alertPanel .ap-h b{font-family:'Space Grotesk',sans-serif;font-size:17px;letter-spacing:.02em}
+#alertPanel .ap-h .icon-btn{width:28px;height:28px;font-size:12px}
+.ap-note{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 12px}
+.ap-note:empty{display:none}
+.ap-main{width:100%;height:44px;border-radius:12px;border:1px solid rgba(79,216,255,.45);background:rgba(79,216,255,.14);color:#dff6ff;font:600 14px Inter,sans-serif;cursor:pointer}
+.ap-main.off{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+.ap-main:disabled{opacity:.45;cursor:default}
+.ap-opts{margin-top:12px;display:none}
+.ap-opts.on{display:block}
+.ap-opts label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-top:1px solid rgba(255,255,255,.06);cursor:pointer}
+.ap-opts input{margin-top:3px;width:17px;height:17px;accent-color:#4fd8ff;flex:none}
+.ap-opts span{display:flex;flex-direction:column;gap:2px}
+.ap-opts span b{font-size:13.5px;font-weight:600}
+.ap-opts span i{font-style:normal;font-size:12px;color:var(--muted)}
+.ap-test{margin-top:6px;width:100%;height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:500 13px Inter,sans-serif;cursor:pointer}
+.ap-foot{font-size:11.5px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+@media (max-width:760px){ #alertPanel{left:10px;right:10px;width:auto;top:calc(var(--vt,0px) + 122px)} }
+
 /* ---------- VISUALISATION ---------- */
 .seg .sm{display:none}
 #stage.bg{filter:blur(6px) brightness(.32) saturate(.7);transform:scale(1.02)}
@@ -634,6 +667,7 @@ a{color:var(--cyan)}
       <button id="liveBtn" class="act-btn" title="Get the latest news now"><svg class="lv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg><span class="bl">Get latest</span></button>
       <button id="bcastBtn" class="act-btn" title="Broadcast mode: tour the hotspots"><span class="rec"></span><span class="bl">Broadcast</span></button>
       <button id="soundBtn" class="act-btn icon" title="Ambient sound">🔈</button>
+      <button id="alertBtn" class="act-btn icon" title="Alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="al-dot"></i></button>
     </div>
     <div class="seg" id="modeSeg"><button data-m="globe" class="on"><span class="lg">3D GLOBE</span><span class="sm">3D</span></button><button data-m="flat"><span class="lg">FLAT</span><span class="sm">FLAT</span></button><button data-m="rank" title="Urgency ranking"><span class="lg">RANKING</span><span class="sm">RANK</span></button><button data-m="web" title="Story network"><span class="lg">NETWORK</span><span class="sm">WEB</span></button></div>
   </div>
@@ -713,6 +747,19 @@ a{color:var(--cyan)}
 <div id="tip" class="glass"></div>
 <div id="fetchPill" class="glass"><span class="fp-spin"></span><span class="fp-txt"><b id="fpTitle">Claude is gathering the latest news</b><span id="fpStep"></span></span><span id="fpTime" class="fp-time">0:00</span></div>
 <div id="toast" class="glass"></div>
+<div id="alertPanel" class="glass" role="dialog" aria-label="Alerts">
+  <div class="ap-h"><b>Alerts</b><button class="icon-btn" id="apClose" title="Close">✕</button></div>
+  <p class="ap-note" id="apNote"></p>
+  <button class="ap-main" id="apToggle">Turn on alerts</button>
+  <div class="ap-opts" id="apOpts">
+    <label><input type="checkbox" data-p="critical"><span><b>A country turns Critical</b><i>Anywhere in the world</i></span></label>
+    <label><input type="checkbox" data-p="major"><span><b>Major breaking news</b><i>Mass-casualty events, major disasters, coups</i></span></label>
+    <label><input type="checkbox" data-p="starred"><span><b>My starred countries</b><i>When one of them escalates</i></span></label>
+    <label><input type="checkbox" data-p="quiet"><span><b>Quiet hours</b><i>Nothing between 11 pm and 7 am</i></span></label>
+    <button class="ap-test" id="apTest">Send a test alert</button>
+  </div>
+  <p class="ap-foot">Checked every 2 hours, and whenever anyone refreshes the news. At most 8 alerts a day.</p>
+</div>
 
 
 <div id="bcast" class="glass">
@@ -2243,11 +2290,67 @@ let watchFlash=null;
 let WATCH=new Set(store.get('watch',[]).filter(n=>byName.has(n)));
 function toggleWatch(n){
   if(!n) return;
-  WATCH.has(n)?WATCH.delete(n):WATCH.add(n); store.set('watch',[...WATCH]); haptic(); if(WATCH.has(n)) watchFlash={n,t0:performance.now()};
+  WATCH.has(n)?WATCH.delete(n):WATCH.add(n); store.set('watch',[...WATCH]); alertsSync(); haptic(); if(WATCH.has(n)) watchFlash={n,t0:performance.now()};
   buildUI(); setStar(n);
   showToast(WATCH.has(n)?`<b>★ Watching ${esc(shortName(n))}</b><span>Glows brighter on the map, pinned to the top of your list, and read first in Broadcast.</span>`:`<b>Removed ${esc(shortName(n))}</b><span>No longer on your watchlist.</span>`,3200);
 }
 function setStar(n){ const b=document.getElementById('cStar'); if(!b) return; const on=WATCH.has(n); b.textContent=on?'★':'☆'; b.classList.toggle('on',on); b.title=on?'Remove from watchlist':'Add to watchlist'; }
+
+/* ================= ALERTS (web push) ================= */
+const AP={ prefs:Object.assign({critical:true,major:true,starred:true,quiet:true}, store.get('alertPrefs',{})), sub:null };
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const isStandalone=matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+const pushOK=()=>API && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const u8=s=>{ s=s.replace(/-/g,'+').replace(/_/g,'/'); s+='='.repeat((4-s.length%4)%4); return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); };
+let swReg=null;
+async function alertsInit(){
+  if(!API || !('serviceWorker' in navigator)) return;
+  try{ swReg=await navigator.serviceWorker.register('/sw.js'); }catch{ return; }
+  navigator.serviceWorker.addEventListener('message',e=>{ if(e.data?.type==='open') openFromUrl(e.data.url); });
+  if(pushOK()){ try{ AP.sub=await swReg.pushManager.getSubscription(); }catch{} }
+  alertsUI();
+}
+function alertsUI(){
+  const on=!!AP.sub && Notification.permission==='granted';
+  document.getElementById('alertBtn').classList.toggle('on',on);
+  const note=document.getElementById('apNote'), btn=document.getElementById('apToggle');
+  let msg='';
+  if(!API) msg='Alerts work on the published site.';
+  else if(isIOS && !isStandalone) msg='On iPhone, alerts only work from the Home Screen app. Open World Pulse from its Home Screen icon, then turn alerts on there.';
+  else if(!pushOK()) msg='This browser doesn’t support notifications.';
+  else if(Notification.permission==='denied') msg='Notifications are blocked for World Pulse. Allow them in your device or browser settings, then come back here.';
+  else if(!on) msg='Get a notification when something big happens — even when World Pulse is closed.';
+  note.textContent=msg;
+  btn.disabled=!pushOK() || (isIOS && !isStandalone) || Notification.permission==='denied';
+  btn.textContent=on?'Alerts are on · Turn off':'Turn on alerts'; btn.classList.toggle('off',on);
+  document.getElementById('apOpts').classList.toggle('on',on);
+  document.querySelectorAll('#apOpts input[data-p]').forEach(i=>i.checked=!!AP.prefs[i.dataset.p]);
+}
+async function alertsPost(path,body){ const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}); return r.json(); }
+function alertsSync(){ if(!AP.sub) return; alertsPost('/api/push/subscribe',{subscription:AP.sub.toJSON(),prefs:AP.prefs,watch:[...WATCH],tz:Intl.DateTimeFormat().resolvedOptions().timeZone}).catch(()=>{}); }
+async function alertsToggle(){
+  const btn=document.getElementById('apToggle'); btn.disabled=true;
+  try{
+    if(AP.sub){ const ep=AP.sub.endpoint; await AP.sub.unsubscribe().catch(()=>{}); AP.sub=null; await alertsPost('/api/push/unsubscribe',{endpoint:ep}).catch(()=>{}); showToast('<b>Alerts turned off</b>',2400); }
+    else{
+      const perm=await Notification.requestPermission();   // must come straight from the tap (iPhone rule)
+      if(perm!=='granted'){ alertsUI(); return; }
+      const k=await (await fetch('/api/push/key')).json(); if(!k.ok) throw new Error(k.error);
+      AP.sub=await swReg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:u8(k.key)});
+      const r=await alertsPost('/api/push/subscribe',{subscription:AP.sub.toJSON(),prefs:AP.prefs,watch:[...WATCH],tz:Intl.DateTimeFormat().resolvedOptions().timeZone});
+      if(!r.ok) throw new Error(r.error);
+      showToast('<b>🔔 Alerts are on</b><span>You’ll get a test notification in a moment.</span>',3600);
+      alertsPost('/api/push/test',{endpoint:AP.sub.endpoint}).catch(()=>{});
+    }
+  }catch(e){ showToast(`<b>Couldn’t turn on alerts</b><span>${esc(String(e.message||e)).slice(0,120)}</span>`,5000); }
+  alertsUI();
+}
+function openFromUrl(url){ try{ const c=new URL(url,location.href).searchParams.get('c'); if(c && byName.has(c)){ closeCard?.(); setTimeout(()=>openCountry(c),300); } }catch{} }
+document.getElementById('alertBtn').onclick=()=>{ alertsUI(); document.getElementById('alertPanel').classList.toggle('on'); haptic(); };
+document.getElementById('apClose').onclick=()=>document.getElementById('alertPanel').classList.remove('on');
+document.getElementById('apToggle').onclick=alertsToggle;
+document.getElementById('apTest').onclick=async()=>{ if(!AP.sub) return; const r=await alertsPost('/api/push/test',{endpoint:AP.sub.endpoint}).catch(()=>({ok:false})); showToast(r.ok?'<b>Test alert sent</b><span>It should arrive in a few seconds.</span>':'<b>The test alert didn’t go through</b><span>Try turning alerts off and on again.</span>',3600); };
+document.querySelectorAll('#apOpts input[data-p]').forEach(i=>i.onchange=()=>{ AP.prefs[i.dataset.p]=i.checked; store.set('alertPrefs',AP.prefs); alertsSync(); });
 
 /* ================= TOPICS ================= */
 const TOPICS=[['all','All'],['conflict','Conflict'],['politics','Politics'],['economy','Economy'],['climate','Climate & disaster'],['health','Health'],['aid','Humanitarian & aid'],['justice','Justice & rights']];
@@ -3078,6 +3181,9 @@ async function liveRefresh(manual){
   }
   setFetch('idle','');
 }
+setTimeout(()=>{ alertsInit();
+  // opened from a notification: go straight to that country once the globe is ready
+  const c=new URLSearchParams(location.search).get('c'); if(c){ history.replaceState(null,'',location.pathname); setTimeout(()=>{ if(byName.has(c)) openCountry(c); },5600); } },0);
 if(API){
   apiNews().then(j=>{ if(j.payload) applyPayload(j.payload); else introReady(); if(j.stale) liveRefresh(false); }).catch(()=>introReady());
 }

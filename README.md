@@ -53,6 +53,19 @@ The `AI` binding uses Cloudflare Workers AI on its free daily allowance. The cod
 - **Briefings:** it writes the two-sentence country summaries and reuses each one until that country's headlines change.
 - **Fallback:** if the AI is slow, unavailable or over its allowance, the keyword rules in `lib/pipeline.js` take over automatically.
 
+## Alerts (web push)
+
+- **Cron:** a trigger in `wrangler.jsonc` runs every 2 hours. It refreshes the shared edition if it's stale, then calls `runAlerts`, which is in `lib/alerts.js`. A refresh started by a visitor also runs alerts.
+- **What triggers an alert:**
+  - a country turning Critical
+  - a new severity-5 story from the last 6 hours (repeat coverage of the same story is ignored for 48 hours)
+  - any starred country rising in level (only on devices that starred it)
+- **Per-device settings:** each alert type can be turned off, quiet hours (11 pm to 7 am in the device's time zone) can be switched on, and each device gets at most 8 alerts a day. Several alerts at once are combined into one summary notification.
+- **Push delivery:** `lib/push.js` handles it with Web Crypto only (VAPID and aes128gcm). The VAPID key pair is created once and stored in KV.
+- **Client side:**
+  - `site/sw.js` shows notifications, and tapping one opens `/?c=<country>`.
+  - `site/manifest.webmanifest` and `site/icons/` make the site installable. On iPhone, alerts only work from the Home Screen app.
+
 ## Roadmap
 
 1. **Static site (done):** the globe runs on its own, using a bundled news snapshot.

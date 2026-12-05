@@ -14,5 +14,6 @@
     { "binding": "NEWS", "id": "1420e43cf5a244cf9312ffbd8aec4e60" }
   ],
   "ai": { "binding": "AI" },   // free Workers AI allowance: labels headlines and writes briefings
+  "triggers": { "crons": ["23 */2 * * *"] },   // every 2 hours: refresh + alerts (fits the free AI allowance)
   "observability": { "enabled": true }
 }
