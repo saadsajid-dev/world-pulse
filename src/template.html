@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>World Pulse — Live News Map</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
   --bg:#03060c; --panel:rgba(12,18,32,.62); --panel-solid:#0b1222; --line:rgba(140,170,220,.14);
   --text:#e8eefc; --muted:#8a97b4; --dim:#5b6782;
   --red:#ff3b55; --orange:#ff9b26; --green:#2fd68a; --cyan:#4fd8ff;
@@ -67,7 +67,7 @@ a{color:var(--cyan)}
 #hud.hide{opacity:0}
 #hud > *{pointer-events:auto}
 
-#topbar{position:absolute;top:16px;left:16px;right:16px;display:flex;align-items:center;gap:12px;padding:10px 14px}
+#topbar{position:absolute;top:calc(16px + var(--sat));left:16px;right:16px;display:flex;align-items:center;gap:12px;padding:10px 14px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}
 .live-dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,59,85,.7);animation:livep 1.8s infinite}
 @keyframes livep{0%{box-shadow:0 0 0 0 rgba(255,59,85,.6)}70%{box-shadow:0 0 0 10px rgba(255,59,85,0)}100%{box-shadow:0 0 0 0 rgba(255,59,85,0)}}
@@ -111,21 +111,21 @@ a{color:var(--cyan)}
 .heat i{display:block;height:100%;border-radius:2px}
 #sideToggle{display:none}
 
-#legend{position:absolute;left:16px;bottom:60px;padding:10px 12px;display:flex;gap:6px;align-items:center}
+#legend{position:absolute;left:16px;bottom:calc(60px + var(--sab));padding:10px 12px;display:flex;gap:6px;align-items:center}
 .chip{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--line);transition:opacity .2s, background .2s}
 .chip .d{width:9px;height:9px;border-radius:50%}
 .chip.off{opacity:.35}
 .chip:hover{background:rgba(255,255,255,.05)}
 
-#zoomctl{position:absolute;right:16px;bottom:60px;display:flex;flex-direction:column;padding:4px}
+#zoomctl{position:absolute;right:16px;bottom:calc(60px + var(--sab));display:flex;flex-direction:column;padding:4px}
 #zoomctl button{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;color:var(--muted)}
 #zoomctl button:hover{background:rgba(255,255,255,.07);color:var(--text)}
 
-#ticker{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;border-radius:0;border-left:0;border-right:0;border-bottom:0;overflow:hidden}
+#ticker{position:absolute;left:0;right:0;bottom:0;height:calc(44px + var(--sab));padding-bottom:var(--sab);box-sizing:border-box;display:flex;align-items:center;border-radius:0;border-left:0;border-right:0;border-bottom:0;overflow:hidden}
 .tk-label{flex:none;height:100%;display:flex;align-items:center;gap:8px;padding:0 16px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;background:linear-gradient(90deg,rgba(255,59,85,.25),transparent);border-right:1px solid var(--line)}
 .tk-track{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .tk-run{display:inline-flex;gap:38px;white-space:nowrap;animation:tick 120s linear infinite;padding-left:20px}
-.tk-run:hover{animation-play-state:paused}
+@media (hover:hover){ .tk-run:hover{animation-play-state:paused} }
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tk-item{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#cdd6ea}
 .tk-item b{font-family:'Space Grotesk';color:#fff;letter-spacing:.03em}
@@ -308,9 +308,9 @@ a{color:var(--cyan)}
 @media (max-width:760px){
   #tools{left:10px;right:10px;max-width:none;top:123px;transform:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,.25))}
   #since,#appSheet{left:50%;width:calc(100% - 20px)}
-  #tline{left:50%;bottom:106px;width:calc(100% - 20px);padding:9px 10px;gap:8px}
+  #tline{left:50%;bottom:calc(106px + var(--sab));width:calc(100% - 20px);padding:9px 10px;gap:8px}
   .tl-top span{display:none}
-  #sideToggle{font-size:12px;padding:0 12px;height:42px;bottom:54px!important}
+  #sideToggle{font-size:12px;padding:0 12px;height:42px;bottom:calc(54px + var(--sab))!important}
 }
 
 
@@ -321,7 +321,7 @@ a{color:var(--cyan)}
   #side .side-h{position:relative}
   #side .side-h .eyebrow{padding-right:40px}
   #sideClose{display:grid;place-items:center;position:absolute;top:12px;right:12px;width:28px;height:28px;font-size:12px;z-index:2}
-  #sideToggle{display:flex;position:absolute;left:16px;bottom:60px;align-items:center;gap:8px;height:50px;padding:0 16px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:background .2s,border-color .2s,opacity .3s}
+  #sideToggle{display:flex;position:absolute;left:16px;bottom:calc(60px + var(--sab));align-items:center;gap:8px;height:50px;padding:0 16px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:background .2s,border-color .2s,opacity .3s}
   #sideToggle:hover{background:rgba(255,255,255,.06)}
   #hud:has(#side.open) #sideToggle{border-color:rgba(79,216,255,.45);background:rgba(79,216,255,.1)}
   #tools{left:50%;max-width:calc(100% - 32px);transition:left .45s cubic-bezier(.2,.9,.2,1),max-width .45s}
@@ -346,7 +346,7 @@ a{color:var(--cyan)}
 #alertBtn{position:relative}
 #alertBtn .al-dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);display:none}
 #alertBtn.on .al-dot{display:block}
-#alertPanel{position:fixed;z-index:80;top:calc(var(--vt,0px) + 84px);right:16px;width:340px;max-width:calc(100vw - 20px);padding:16px 16px 14px;opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:opacity .25s,transform .25s}
+#alertPanel{position:fixed;z-index:80;top:calc(var(--vt,0px) + var(--sat) + 84px);right:16px;width:340px;max-width:calc(100vw - 20px);padding:16px 16px 14px;opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:opacity .25s,transform .25s}
 #alertPanel.on{opacity:1;transform:none;pointer-events:auto}
 #alertPanel .ap-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 #alertPanel .ap-h b{font-family:'Space Grotesk',sans-serif;font-size:17px;letter-spacing:.02em}
@@ -365,7 +365,7 @@ a{color:var(--cyan)}
 .ap-opts span i{font-style:normal;font-size:12px;color:var(--muted)}
 .ap-test{margin-top:6px;width:100%;height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:500 13px Inter,sans-serif;cursor:pointer}
 .ap-foot{font-size:11.5px;line-height:1.5;color:var(--muted);margin:12px 0 0}
-@media (max-width:760px){ #alertPanel{left:10px;right:10px;width:auto;top:calc(var(--vt,0px) + 122px)} }
+@media (max-width:760px){ #alertPanel{left:10px;right:10px;width:auto;top:calc(var(--vt,0px) + var(--sat) + 122px)} }
 
 /* ---------- VISUALISATION ---------- */
 .seg .sm{display:none}
@@ -536,7 +536,7 @@ a{color:var(--cyan)}
 
 /* ---------- MOBILE ---------- */
 @media (max-width:760px){
-  #topbar{top:10px;left:10px;right:10px;flex-wrap:wrap;padding:10px}
+  #topbar{top:calc(10px + var(--sat));left:10px;right:10px;flex-wrap:wrap;padding:10px}
   .meta{display:none}
   .search{order:3;flex:1 1 200px;min-width:0}
   .actions{order:4}
@@ -551,8 +551,8 @@ a{color:var(--cyan)}
   #sideClose{display:grid;place-items:center;position:absolute;top:10px;right:12px;width:30px;height:30px;font-size:13px;z-index:2}
   #hud.sheeton #legend,#hud.sheeton #sideToggle,#hud.sheeton #ticker,#hud.sheeton #tline{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
   #side.open{transform:none}
-  #sideToggle{display:flex;position:absolute;left:10px;bottom:56px;align-items:center;gap:8px;padding:9px 14px;font-size:13px;font-weight:600}
-  #legend{left:auto;right:10px;bottom:54px;padding:6px}
+  #sideToggle{display:flex;position:absolute;left:10px;bottom:calc(56px + var(--sab));align-items:center;gap:8px;padding:9px 14px;font-size:13px;font-weight:600}
+  #legend{left:auto;right:10px;bottom:calc(54px + var(--sab));padding:6px}
   #legend .chip span.lbl{display:none}
   #legend .chip{padding:7px}
   #zoomctl{display:none}
@@ -631,7 +631,7 @@ a{color:var(--cyan)}
     if(L.gone) return; requestAnimationFrame(loop);
     const el=(now-L.t0)/1000, tp=Math.min(.94,el/3.4); L.shown+=(Math.min(Math.max(L.p,0),Math.max(tp,L.p>=1?1:0)) - L.shown)*.07; if(L.p>=1) L.shown+=(1-L.shown)*.12;
     g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H);
-    const [cx,cy]=ctr(), M=Math.hypot(W,H)*.6, rd=Math.max(8,baseR()*kMin());
+    const G=L.app&&L.geo?L.geo():null, [cx,cy]=G?G.c:ctr(), M=Math.hypot(W,H)*.6, rd=Math.max(8,G?G.r:baseR()*kMin());
     if(L.app && L.appT==null) L.appT=now;
     const xf=L.app?1-Math.min(1,(now-L.appT)/800):1;     // cross-fade into the app's identical view (Sun and Moon fade in beneath)
     if(xf>0){
@@ -1623,6 +1623,7 @@ function drawLift(now,PC,px){
 const WARP=(()=>{ let s=20261117; const r=()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; return Array.from({length:220},()=>({a:r()*6.283,d:r()*.9+.05,s:r()*.8+.4})); })();
 const WARP_V=.55;   // streak speed, in screen-diagonals per second (the intro's speed)
 let introT0=performance.now(), introHold=true;
+if(window.__ld) __ld.geo=()=>({c:ctr(), r:baseR()*k});   // the loader's ring and text sit exactly on the app's globe
 /* streaks stream outward continuously while loading (same positions as the loader, which uses the same clock), then fade over the intro */
 function warpStreaks(g,now,cx,cy,M,a){
   g.save(); g.lineCap='round'; g.lineWidth=1.2;
@@ -1705,7 +1706,7 @@ function buildUI(){
     + shown.map(([n,v])=>item(n,v)).join('') + (shown.length?'':`<div class="lst-empty">${solo==='none'?'Countries with no news are lit on the map.':solo?'No '+LV[solo].label.toLowerCase()+' stories'+(topic!=='all'?' on this topic':'')+' in this edition.':'No stories on this topic in this edition.'}</div>`);
   renderTopics?.();
   document.querySelectorAll('#list .item').forEach(b=>b.onclick=()=>{ sideReturn=true; openCountry(b.dataset.n); document.getElementById('side').classList.remove('open'); });
-  const tk=document.getElementById('tk'); tk.innerHTML=tickerHTML();
+  const tk=document.getElementById('tk'), th=tickerHTML(); if(tk._h!==th){ tk._h=th; tk.innerHTML=th; tickerKick(); }   // restart the scroll only when the news actually changes
   tk.querySelectorAll('.tk-item[data-n]').forEach(s=>{ s.style.cursor='pointer'; s.onclick=()=>openCountry(s.dataset.n); });
 }
 function tickerHTML(){
@@ -1721,6 +1722,9 @@ function tickerHTML(){
   const s=rk.map(e=>{ const lv=NEWS.countries[e.country]?.level||'orange'; return `<span class="tk-item" data-n="${esc(e.country)}"><span class="d" style="background:${LV[lv].c}"></span><b>${esc(shortName(e.country).toUpperCase())}</b>${esc(e.headline)}<span class="tk-age">${agoShort(e.ts)} ago</span></span>`; }).join('');
   return s+s;
 }
+function tickerKick(){ const tk=document.getElementById('tk'); if(!tk) return; tk.style.animation='none'; void tk.offsetWidth; tk.style.animation=''; }   // iOS sometimes leaves the scroll paused until a tap
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(tickerKick,100); });
+addEventListener('pageshow',()=>setTimeout(tickerKick,100));
 setInterval(()=>{ const tk=document.getElementById('tk'); if(!tk) return; tk.innerHTML=tickerHTML(); tk.querySelectorAll('.tk-item[data-n]').forEach(s=>{ s.style.cursor='pointer'; s.onclick=()=>openCountry(s.dataset.n); }); },5*60e3);   // keep ages and the 24 h window current
 function countUp(id,to){ const el=document.getElementById(id); d3.select(el).transition().duration(1200).tween('t',()=>{const i=d3.interpolateRound(0,to);return t=>el.textContent=i(t);}); }
 document.getElementById('sideToggle').onclick=()=>{ document.getElementById('side').classList.toggle('open'); if(W>760) sideChanged(); };
@@ -3119,7 +3123,7 @@ document.getElementById('hud').classList.add('loading');     // hold as a distan
 function startIntro(){
   const top=ranked()[0], f=top&&byName.get(top[0]), c=f?f.centroid:[30,20];
   revealOrder=null; introHold=false; introT0=performance.now(); revealT0=introT0+2300;
-  document.getElementById('hud').classList.remove('loading');
+  document.getElementById('hud').classList.remove('loading'); setTimeout(tickerKick,1800);   // make sure the Breaking bar is scrolling once the HUD appears
   flying={t0:introT0,dur:3000,r0:[...rot],r1:[-c[0],-c[1]*.6],k0:k,k1:1};
   setTimeout(saveLoaderTexture,4500);
   setTimeout(()=>{ if(top){ addShock(top[0]); } },3000);
